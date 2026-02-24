@@ -1,3 +1,3 @@
 class Sniff < ApplicationRecord
-  has_many :kibbles
+  has_many :kibbles, dependent: :destroy
 end

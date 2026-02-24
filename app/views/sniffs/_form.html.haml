@@ -8,8 +8,8 @@
           %li= error.full_message
 
   %div
-    = form.label :count, style: "display: block"
-    = form.number_field :count
+    = form.label :kibbles_count, "Kibbles count", style: "display: block"
+    = form.number_field :kibbles_count, readonly: true, style: "background: var(--cyber-surface);"
 
   %div
     = form.submit

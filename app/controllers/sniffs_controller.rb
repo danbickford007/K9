@@ -65,7 +65,8 @@ class SniffsController < ApplicationController
     end
 
     # Only allow a list of trusted parameters through.
+    # fetch allows create with empty body (e.g. Record button sends { sniff: {} } or no sniff key).
     def sniff_params
-      params.expect(sniff: [ :count ])
+      params.fetch(:sniff, {}).permit(:kibbles_count)
     end
 end

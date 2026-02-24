@@ -17,7 +17,7 @@ class SniffsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create sniff" do
     assert_difference("Sniff.count") do
-      post sniffs_url, params: { sniff: { count: @sniff.count } }
+      post sniffs_url, params: { sniff: { kibbles_count: @sniff.kibbles_count } }
     end
 
     assert_redirected_to sniff_url(Sniff.last)
@@ -34,7 +34,7 @@ class SniffsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update sniff" do
-    patch sniff_url(@sniff), params: { sniff: { count: @sniff.count } }
+    patch sniff_url(@sniff), params: { sniff: { kibbles_count: @sniff.kibbles_count } }
     assert_redirected_to sniff_url(@sniff)
   end
 

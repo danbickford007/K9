@@ -2,6 +2,6 @@
   %span{ style: "width: 280px; flex-shrink: 0; font-size: 13px; color: #e6edf3;" }
     = sniff.created_at&.strftime("%b %d, %Y %H:%M:%S") || "—"
   %span{ style: "width: 80px; flex-shrink: 0; font-size: 13px; color: var(--cyber-muted);" }
-    = sniff.count || 0
+    = sniff.kibbles_count.to_i
   %span{ style: "flex: 1; min-width: 0; display: flex; gap: 8px; justify-content: flex-end;" }
     = link_to "View", sniff_path(sniff), class: "cyber-btn", style: "text-decoration: none; padding: 4px 12px; font-size: 12px;"

@@ -22,15 +22,17 @@ class KibblesController < ApplicationController
   end
 
   # POST /kibbles or /kibbles.json
-  # Enqueues KibbleJob to save the kibble on a background thread.
   def create
-    attrs = kibble_params.to_h.symbolize_keys
-    attrs[:sniff_id] ||= @sniff.id
-    KibbleJob.perform_later(attrs)
+    @kibble = @sniff.kibbles.build(kibble_params)
 
     respond_to do |format|
-      format.html { redirect_to sniff_kibbles_path(@sniff), notice: "Kibble will be saved shortly." }
-      format.json { head :accepted, status: 202 }
+      if @kibble.save
+        format.html { redirect_to [@sniff, @kibble], notice: "Kibble was successfully created." }
+        format.json { render :show, status: :created, location: [@sniff, @kibble] }
+      else
+        format.html { render :new, status: :unprocessable_entity }
+        format.json { render json: @kibble.errors, status: :unprocessable_entity }
+      end
     end
   end
 
@@ -68,7 +70,8 @@ class KibblesController < ApplicationController
     end
 
     # Only allow a list of trusted parameters through.
+    # fetch allows JSON requests where "kibble" may be nested under string keys.
     def kibble_params
-      params.expect(kibble: [ :time, :key, :proto, :local, :remote, :state, :line, :sniff_id ])
+      params.fetch(:kibble, {}).permit(:time, :key, :proto, :local, :remote, :state, :line, :sniff_id)
     end
 end

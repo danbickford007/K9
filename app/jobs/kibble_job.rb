@@ -4,8 +4,9 @@ class KibbleJob < ApplicationJob
   queue_as :default
 
   # Saves kibble params to a new Kibble record in the background.
-  # @param kibble_params [Hash] permitted attributes including :sniff_id, :time, :proto, :local, :remote, :state, :line
-  def perform(kibble_params)
-    Kibble.create!(kibble_params)
+  # @param attrs [Hash] permitted attributes (symbol or string keys) including :sniff_id, :time, :proto, :local, :remote, :state, :line, :key
+  def perform(attrs)
+    attrs = attrs.to_h.symbolize_keys
+    Kibble.create!(attrs)
   end
 end

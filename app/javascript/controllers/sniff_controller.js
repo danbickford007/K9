@@ -44,7 +44,7 @@ export default class extends Controller {
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
-        body: JSON.stringify({ sniff: { count: 0 } })
+        body: JSON.stringify({ sniff: {} })
       })
       if (!res.ok) throw new Error(await res.text())
       const sniff = await res.json()

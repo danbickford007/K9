@@ -6,9 +6,10 @@
       %h1{ style: "font-size: 1.5rem; font-weight: 600; margin: 0 0 8px 0; color: #e6edf3;" } Recording
       %p{ style: "font-size: 14px; color: var(--cyber-muted); margin: 0;" }
         = @sniff.created_at&.strftime("%b %d, %Y %H:%M:%S") || @sniff.id
+        %span{ style: "margin-left: 12px; color: var(--cyber-green);" }
+          = "#{@sniff.kibbles_count.to_i} kibbles"
     .sniff-actions{ style: "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;" }
       = link_to "Kibbles", sniff_kibbles_path(@sniff), class: "cyber-btn", style: "text-decoration: none;"
-      = link_to "Edit", edit_sniff_path(@sniff), class: "cyber-btn", style: "text-decoration: none;"
       = link_to "Back to recordings", sniffs_path, class: "cyber-nav-link", style: "padding: 6px 14px;"
       = button_to "Destroy", @sniff, method: :delete, form: { data: { turbo_confirm: "Delete this recording and its kibbles?" } }, class: "cyber-btn", style: "border-color: var(--cyber-red); color: var(--cyber-red); background: transparent;"
 
@@ -18,8 +19,8 @@
   .cyber-card{ style: "margin-bottom: 24px;" }
     %h3{ style: "font-size: 12px; font-weight: 600; color: var(--cyber-muted); margin: 0 0 12px 0; text-transform: uppercase; letter-spacing: 0.02em;" } Details
     %dl{ style: "display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 14px; margin: 0;" }
-      %dt{ style: "color: var(--cyber-muted);" } Count
-      %dd{ style: "margin: 0; color: #e6edf3;" }= @sniff.count || 0
+      %dt{ style: "color: var(--cyber-muted);" } Kibbles
+      %dd{ style: "margin: 0; color: #e6edf3;" }= @sniff.kibbles_count.to_i
       %dt{ style: "color: var(--cyber-muted);" } Created
       %dd{ style: "margin: 0; color: #e6edf3;" }= @sniff.created_at&.strftime("%b %d, %Y %H:%M:%S") || "—"
       %dt{ style: "color: var(--cyber-muted);" } ID
