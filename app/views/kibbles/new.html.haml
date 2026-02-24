@@ -2,9 +2,9 @@
 
 %h1 New kibble
 
-= render "form", kibble: @kibble
+= render "form", kibble: @kibble, sniff: @sniff
 
 %br
 
 %div
-  = link_to "Back to kibbles", kibbles_path
+  = link_to "Back to kibbles", sniff_kibbles_path(@sniff)

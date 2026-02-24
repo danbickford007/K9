@@ -1,19 +1,21 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
+  sniff: one
   time: 2026-02-23 22:53:52
-  proto: MyText
-  local: MyText
-  remote: MyText
-  state: MyText
-  line: MyText
-  sniff_id: 
+  proto: tcp
+  local: 127.0.0.1:3000
+  remote: 127.0.0.1:45678
+  state: ESTAB
+  line: tcp 127.0.0.1:3000 127.0.0.1:45678 ESTAB
+  key: tcp 127.0.0.1:3000 127.0.0.1:45678 22:53:52
 
 two:
-  time: 2026-02-23 22:53:52
-  proto: MyText
-  local: MyText
-  remote: MyText
-  state: MyText
-  line: MyText
-  sniff_id: 
+  sniff: one
+  time: 2026-02-23 22:53:53
+  proto: tcp
+  local: 0.0.0.0:3000
+  remote: 0.0.0.0:0
+  state: LISTEN
+  line: tcp 0.0.0.0:3000 0.0.0.0:0 LISTEN
+  key: tcp 0.0.0.0:3000 0.0.0.0:0 22:53:53

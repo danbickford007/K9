@@ -19,8 +19,15 @@ class SniffsControllerTest < ActionDispatch::IntegrationTest
     assert_difference("Sniff.count") do
       post sniffs_url, params: { sniff: { kibbles_count: @sniff.kibbles_count } }
     end
+    created = Sniff.order(created_at: :desc).first
+    assert_redirected_to sniff_url(created)
+  end
 
-    assert_redirected_to sniff_url(Sniff.last)
+  test "should create sniff with empty params" do
+    assert_difference("Sniff.count") do
+      post sniffs_url, params: { sniff: {} }, as: :json
+    end
+    assert_response :created
   end
 
   test "should show sniff" do
@@ -34,7 +41,7 @@ class SniffsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update sniff" do
-    patch sniff_url(@sniff), params: { sniff: { kibbles_count: @sniff.kibbles_count } }
+    patch sniff_url(@sniff), params: { sniff: { kibbles_count: 2 } }
     assert_redirected_to sniff_url(@sniff)
   end
 
@@ -42,7 +49,6 @@ class SniffsControllerTest < ActionDispatch::IntegrationTest
     assert_difference("Sniff.count", -1) do
       delete sniff_url(@sniff)
     end
-
     assert_redirected_to sniffs_url
   end
 end

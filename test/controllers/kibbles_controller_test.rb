@@ -2,47 +2,75 @@ require "test_helper"
 
 class KibblesControllerTest < ActionDispatch::IntegrationTest
   setup do
+    @sniff = sniffs(:one)
     @kibble = kibbles(:one)
   end
 
   test "should get index" do
-    get kibbles_url
+    get sniff_kibbles_url(@sniff)
     assert_response :success
   end
 
   test "should get new" do
-    get new_kibble_url
+    get new_sniff_kibble_url(@sniff)
     assert_response :success
   end
 
   test "should create kibble" do
     assert_difference("Kibble.count") do
-      post kibbles_url, params: { kibble: { line: @kibble.line, local: @kibble.local, proto: @kibble.proto, remote: @kibble.remote, sniff_id: @kibble.sniff_id, state: @kibble.state, time: @kibble.time } }
+      post sniff_kibbles_url(@sniff), params: {
+        kibble: {
+          time: 1.hour.ago,
+          proto: "tcp",
+          local: "1.2.3.4:80",
+          remote: "5.6.7.8:12345",
+          state: "ESTAB",
+          line: "raw line",
+          key: "tcp 1.2.3.4 5.6.7.8"
+        }
+      }
     end
+    assert_redirected_to sniff_kibble_url(@sniff, Kibble.last)
+  end
 
-    assert_redirected_to kibble_url(Kibble.last)
+  test "should create kibble as json" do
+    assert_difference("Kibble.count") do
+      post sniff_kibbles_url(@sniff), params: {
+        kibble: {
+          time: 1.hour.ago.iso8601(3),
+          proto: "tcp",
+          local: "1.2.3.4:80",
+          remote: "5.6.7.8:12345",
+          state: "ESTAB",
+          line: "raw line",
+          key: "tcp 1.2.3.4 5.6.7.8"
+        }
+      }, as: :json
+    end
+    assert_response :created
   end
 
   test "should show kibble" do
-    get kibble_url(@kibble)
+    get sniff_kibble_url(@sniff, @kibble)
     assert_response :success
   end
 
   test "should get edit" do
-    get edit_kibble_url(@kibble)
+    get edit_sniff_kibble_url(@sniff, @kibble)
     assert_response :success
   end
 
   test "should update kibble" do
-    patch kibble_url(@kibble), params: { kibble: { line: @kibble.line, local: @kibble.local, proto: @kibble.proto, remote: @kibble.remote, sniff_id: @kibble.sniff_id, state: @kibble.state, time: @kibble.time } }
-    assert_redirected_to kibble_url(@kibble)
+    patch sniff_kibble_url(@sniff, @kibble), params: {
+      kibble: { state: "TIME-WAIT", line: @kibble.line }
+    }
+    assert_redirected_to sniff_kibble_url(@sniff, @kibble)
   end
 
   test "should destroy kibble" do
     assert_difference("Kibble.count", -1) do
-      delete kibble_url(@kibble)
+      delete sniff_kibble_url(@sniff, @kibble)
     end
-
-    assert_redirected_to kibbles_url
+    assert_redirected_to sniff_kibbles_url(@sniff)
   end
 end
