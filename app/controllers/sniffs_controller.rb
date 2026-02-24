@@ -4,7 +4,7 @@ class SniffsController < ApplicationController
 
   # GET /sniffs or /sniffs.json
   def index
-    @sniffs = Sniff.all
+    @sniffs = Sniff.all.order(created_at: :desc)
   end
 
   # GET /sniffs/1 or /sniffs/1.json

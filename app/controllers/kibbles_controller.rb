@@ -5,7 +5,7 @@ class KibblesController < ApplicationController
 
   # GET /kibbles or /kibbles.json
   def index
-    @kibbles = Kibble.all
+    @kibbles = Kibble.all.order(created_at: :desc)
   end
 
   # GET /kibbles/1 or /kibbles/1.json
