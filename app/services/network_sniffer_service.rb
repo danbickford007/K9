@@ -14,11 +14,42 @@ class NetworkSnifferService
   class << self
     def ensure_running
       @mutex ||= Mutex.new
+      @subscriber_mutex ||= Mutex.new
       @mutex.synchronize do
         return if @thread&.alive?
 
+        @stop_requested = false
         @thread = Thread.new { run }
         @thread.abort_on_exception = true
+      end
+    end
+
+    def register_subscriber
+      @subscriber_mutex ||= Mutex.new
+      @subscriber_mutex.synchronize { @sniff_subscriber_count = (@sniff_subscriber_count || 0) + 1 }
+    end
+
+    def unregister_subscriber
+      @subscriber_mutex ||= Mutex.new
+      @subscriber_mutex.synchronize do
+        @sniff_subscriber_count = [ (@sniff_subscriber_count || 0) - 1, 0 ].max
+        stop if @sniff_subscriber_count.zero?
+      end
+    end
+
+    def stop
+      @mutex ||= Mutex.new
+      @mutex.synchronize do
+        @stop_requested = true
+        if @capture_io && !@capture_io.closed?
+          begin
+            @capture_io.close
+          rescue IOError, Errno::EBADF
+            nil
+          end
+        end
+        @capture_io = nil
+        @thread = nil
       end
     end
 
@@ -43,17 +74,23 @@ class NetworkSnifferService
       interface = ENV.fetch("SNIFF_INTERFACE", "any")
       cmd = "tcpdump -i #{interface} -l -n 2>/dev/null"
       IO.popen(cmd) do |io|
+        @capture_io = io
         io.each_line do |line|
+          break if @stop_requested
           entry = parse_tcpdump_line(line)
           broadcast(entry) if entry
         end
       end
       # If tcpdump exits (e.g. permission denied), fall back to host-only
-      run_host_connections
+      run_host_connections unless @stop_requested
     rescue Errno::EPERM, Errno::EACCES
-      run_host_connections
+      run_host_connections unless @stop_requested
+    rescue IOError, Errno::EBADF
+      # IO closed by stop()
     rescue StandardError
-      run_host_connections
+      run_host_connections unless @stop_requested
+    ensure
+      @capture_io = nil
     end
 
     # tcpdump line examples:
@@ -112,7 +149,7 @@ class NetworkSnifferService
     def run_host_connections
       seen = Set.new
       initial = true
-      loop do
+      until @stop_requested
         entries = capture_connections
         entries.each do |entry|
           key = entry[:key]
@@ -123,7 +160,7 @@ class NetworkSnifferService
         end
         initial = false
         seen = Set.new(entries.map { |e| e[:key] }) if seen.size > 500
-        sleep POLL_INTERVAL
+        (POLL_INTERVAL * 10).to_i.times { break if @stop_requested; sleep 0.1 }
       end
     end
 

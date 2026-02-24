@@ -3,10 +3,11 @@
 class SniffChannel < ApplicationCable::Channel
   def subscribed
     stream_from "sniff"
+    NetworkSnifferService.register_subscriber
     NetworkSnifferService.ensure_running
   end
 
   def unsubscribed
-    # Stop is optional; the sniffer thread can keep running for other subscribers
+    NetworkSnifferService.unregister_subscriber
   end
 end

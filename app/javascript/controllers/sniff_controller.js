@@ -5,6 +5,8 @@ export default class extends Controller {
 
   connect() {
     this.activeSniffId = null
+    this.destroyed = false
+    this.abortController = new AbortController()
     this.listTarget = this.element.querySelector("#sniff-activity-list")
     if (!window.ActionCable?.createConsumer) return this.setStatus("ActionCable not loaded", "red")
     const url = this.urlValue || (document.querySelector('meta[name="action-cable-url"]')?.content || "/cable")
@@ -15,6 +17,13 @@ export default class extends Controller {
     this.setStatus("Connecting…", "amber")
     this.element.querySelector("#sniff-clear")?.addEventListener("click", () => this.clear())
     this.updateRecordButton()
+    this.boundTeardown = () => this.teardown()
+    this.boundClickTeardown = (e) => {
+      const a = e.target?.closest?.("a[href]")
+      if (a && a.getAttribute("href")?.startsWith("/") && !a.target && !a.hasAttribute("download")) this.teardown()
+    }
+    document.addEventListener("turbo:before-visit", this.boundTeardown)
+    document.addEventListener("click", this.boundClickTeardown, true)
   }
 
   get csrfToken() {
@@ -60,7 +69,7 @@ export default class extends Controller {
   }
 
   async saveKibble(data) {
-    if (!this.activeSniffId) return
+    if (this.destroyed || !this.activeSniffId) return
     const payload = {
       kibble: {
         sniff_id: this.activeSniffId,
@@ -80,19 +89,36 @@ export default class extends Controller {
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: this.abortController.signal
       })
     } catch (e) {
-      console.error("Failed to save kibble", e)
+      if (e?.name !== "AbortError") console.error("Failed to save kibble", e)
+    }
+  }
+
+  teardown() {
+    if (this.destroyed) return
+    this.destroyed = true
+    if (this.boundTeardown) document.removeEventListener("turbo:before-visit", this.boundTeardown)
+    if (this.boundClickTeardown) document.removeEventListener("click", this.boundClickTeardown, true)
+    try { this.abortController?.abort() } catch (_) {}
+    if (this.subscription) {
+      try { this.subscription.unsubscribe() } catch (_) {}
+      this.subscription = null
+    }
+    if (this.consumer) {
+      try { this.consumer.disconnect() } catch (_) {}
+      this.consumer = null
     }
   }
 
   disconnect() {
-    this.subscription?.unsubscribe()
-    this.consumer?.disconnect()
+    this.teardown()
   }
 
   appendActivity(data) {
+    if (this.destroyed) return
     this.setStatus("Live", "green")
     this.saveKibble(data)
     const row = document.createElement("div")
