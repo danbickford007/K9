@@ -35,7 +35,7 @@ gem "redis", ">= 4.0"
 gem "sidekiq", "~> 7.0"
 
 # Keep parent count in sync with associated records
-gem "counter_culture", "~> 2.0"
+gem "counter_culture", "~> 3.12"
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
