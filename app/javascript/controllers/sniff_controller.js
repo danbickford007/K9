@@ -21,16 +21,19 @@ export default class extends Controller {
   }
 
   appendActivity(data) {
-    this.setStatus("Live", "emerald")
+    this.setStatus("Live", "green")
     const row = document.createElement("div")
-    row.className = "sniff-row px-4 py-1.5 border-t border-slate-700/50 hover:bg-slate-800/50 flex gap-8 items-center"
+    row.className = "sniff-row px-4 py-2 flex gap-8 items-center border-b border-cyber hover:opacity-90"
+    row.style.borderBottomColor = "var(--cyber-border)"
+    row.style.background = "rgba(13, 17, 23, 0.5)"
     const time = data.time ? new Date(data.time).toLocaleTimeString() : ""
+    const green = "#34d399"
     row.innerHTML = [
-      `<span class="text-slate-400 w-24 shrink-0">${time}</span>`,
-      `<span class="text-cyan-400 w-16 shrink-0">${data.proto || "-"}</span>`,
-      `<span class="text-slate-300 flex-1 truncate" title="${data.local || ""}">${data.local || "-"}</span>`,
-      `<span class="text-slate-300 flex-1 truncate" title="${data.remote || ""}">${data.remote || "-"}</span>`,
-      `<span class="text-amber-400/90 w-28 shrink-0">${data.state || "-"}</span>`
+      `<span class="w-24 shrink-0 sniff-cell" style="color: ${green} !important">${time}</span>`,
+      `<span class="w-16 shrink-0 sniff-cell" style="color: ${green} !important">${data.proto || "-"}</span>`,
+      `<span class="flex-1 truncate sniff-cell" style="color: ${green} !important" title="${(data.local || "").replace(/"/g, "&quot;")}">${data.local || "-"}</span>`,
+      `<span class="flex-1 truncate sniff-cell" style="color: ${green} !important" title="${(data.remote || "").replace(/"/g, "&quot;")}">${data.remote || "-"}</span>`,
+      `<span class="w-28 shrink-0 sniff-cell" style="color: ${green} !important">${data.state || "-"}</span>`
     ].join("")
     this.listTarget?.appendChild(row)
     this.listTarget.scrollTop = this.listTarget.scrollHeight
@@ -43,7 +46,10 @@ export default class extends Controller {
   setStatus(text, color) {
     const el = this.element.querySelector("#sniff-status")
     if (!el) return
-    const colors = { amber: "bg-amber-500", emerald: "bg-emerald-500", red: "bg-red-500" }
-    el.innerHTML = `<span class="w-2 h-2 rounded-full ${colors[color] || "bg-slate-500"} ${color === "amber" ? "animate-pulse" : ""}"></span> ${text}`
+    const vars = { amber: "var(--cyber-amber)", green: "var(--cyber-green)", red: "var(--cyber-red)" }
+    const dotColor = vars[color] || "var(--cyber-muted)"
+    const pulse = color === "amber" ? " cyber-status-pulse" : (color === "green" ? " cyber-status-live" : "")
+    el.innerHTML = `<span class="w-2 h-2 rounded-full${pulse}" style="background: ${dotColor}"></span> ${text}`
+    el.style.color = color === "green" ? "var(--cyber-green)" : (color === "red" ? "var(--cyber-red)" : "var(--cyber-amber)")
   }
 }

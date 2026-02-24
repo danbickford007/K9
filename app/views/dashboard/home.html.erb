@@ -1,0 +1,63 @@
+<div class="dashboard-home">
+  <h1 style="font-size: 1.5rem; font-weight: 600; margin: 0 0 8px 0; color: #e6edf3;">Security Dashboard</h1>
+  <p style="font-size: 14px; color: var(--cyber-muted); margin: 0 0 24px 0;">Real-time network visibility and monitoring.</p>
+
+  <div class="dashboard-cards">
+    <%= link_to sniff_path, class: "dashboard-card dashboard-card-primary", style: "text-decoration: none; color: inherit; display: block;" do %>
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+        <span style="font-size: 14px; color: var(--cyber-green); font-weight: 500;">Live</span>
+      </div>
+      <h2 style="font-size: 1rem; font-weight: 600; margin: 0 0 6px 0; color: #e6edf3;">Network Sniffer</h2>
+      <p style="font-size: 13px; color: var(--cyber-muted); margin: 0; line-height: 1.4;">Stream packets and connections in real time via ActionCable.</p>
+    <% end %>
+
+    <div class="dashboard-card">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+        <span style="font-size: 12px; color: var(--cyber-muted);">Soon</span>
+      </div>
+      <h2 style="font-size: 1rem; font-weight: 600; margin: 0 0 6px 0; color: #e6edf3;">Threat Intel</h2>
+      <p style="font-size: 13px; color: var(--cyber-muted); margin: 0; line-height: 1.4;">Correlate flows with IOCs and blocklists.</p>
+    </div>
+
+    <div class="dashboard-card">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+        <span style="font-size: 12px; color: var(--cyber-muted);">Soon</span>
+      </div>
+      <h2 style="font-size: 1rem; font-weight: 600; margin: 0 0 6px 0; color: #e6edf3;">Reports</h2>
+      <p style="font-size: 13px; color: var(--cyber-muted); margin: 0; line-height: 1.4;">Export and audit trails.</p>
+    </div>
+  </div>
+
+  <div class="cyber-card" style="margin-top: 24px;">
+    <h3 style="font-size: 12px; font-weight: 600; color: var(--cyber-muted); margin: 0 0 12px 0; text-transform: uppercase; letter-spacing: 0.02em;">Quick start</h3>
+    <ol style="font-size: 13px; color: var(--cyber-muted); margin: 0; padding-left: 20px; line-height: 1.8;">
+      <li>Open <strong style="color: var(--cyber-cyan);">Sniff</strong> to stream network activity.</li>
+      <li>Use <code style="background: var(--cyber-surface); padding: 2px 6px; border-radius: 4px; font-size: 12px;">sudo</code> for full packet capture (tcpdump).</li>
+      <li>Data is streamed live; nothing is stored.</li>
+    </ol>
+  </div>
+</div>
+
+<style>
+  .dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 768px) {
+    .dashboard-cards { grid-template-columns: 1fr; }
+  }
+  .dashboard-card {
+    min-width: 0;
+    background: var(--cyber-panel);
+    border: 1px solid var(--cyber-border);
+    border-radius: var(--cyber-radius);
+    padding: 20px;
+  }
+  .dashboard-card-primary {
+    border-color: rgba(88, 166, 255, 0.3);
+  }
+  .dashboard-card-primary:hover {
+    border-color: var(--cyber-cyan);
+  }
+</style>
