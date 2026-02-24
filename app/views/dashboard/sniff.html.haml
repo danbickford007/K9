@@ -1,0 +1,18 @@
+.sniff-dashboard{ data: { controller: "sniff" } }
+  %h1{ style: "font-size: 1.5rem; font-weight: 600; margin: 0 0 8px 0; color: #e6edf3;" } Network Sniffer
+  %p{ style: "font-size: 14px; color: var(--cyber-muted); margin: 0 0 20px 0;" } Live activity streamed via ActionCable. Use sudo for full packet capture.
+
+  .sniff-controls{ style: "display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: nowrap;" }
+    %span#sniff-status{ style: "display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 6px; font-size: 13px; border: 1px solid var(--cyber-border); background: var(--cyber-surface); color: var(--cyber-amber); white-space: nowrap;" }
+      %span#sniff-dot.cyber-status-dot.pulse{ style: "background: var(--cyber-amber);" }
+      Connecting…
+    %button#sniff-clear.cyber-btn{ type: "button" } Clear
+
+  .cyber-card{ style: "padding: 0; overflow: hidden;" }
+    .sniff-activity-header{ style: "display: flex; gap: 24px; padding: 12px 16px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; background: var(--cyber-surface); border-bottom: 1px solid var(--cyber-border); color: #3fb950;" }
+      %span{ style: "width: 80px; flex-shrink: 0;" } Time
+      %span{ style: "flex: 1; min-width: 0;" } Proto
+      %span{ style: "flex: 1; min-width: 0;" } Local
+      %span{ style: "flex: 1; min-width: 0;" } Remote
+      %span{ style: "width: 80px; flex-shrink: 0;" } State
+    #sniff-activity-list.sniff-activity-list.sniff-activity-list-scroll.overflow-y-auto.font-mono.text-sm{ style: "background: var(--cyber-surface);" }

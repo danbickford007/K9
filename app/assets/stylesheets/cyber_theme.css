@@ -99,6 +99,29 @@
 .sniff-activity-header span { color: #3fb950 !important; }
 .sniff-activity-list-scroll { max-height: 60vh; }
 
+/* Dashboard home cards */
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 768px) {
+  .dashboard-cards { grid-template-columns: 1fr; }
+}
+.dashboard-card {
+  min-width: 0;
+  background: var(--cyber-panel);
+  border: 1px solid var(--cyber-border);
+  border-radius: var(--cyber-radius);
+  padding: 20px;
+}
+.dashboard-card-primary {
+  border-color: rgba(88, 166, 255, 0.3);
+}
+.dashboard-card-primary:hover {
+  border-color: var(--cyber-cyan);
+}
+
 .cyber-status-dot {
   width: 8px; height: 8px;
   border-radius: 50%;
