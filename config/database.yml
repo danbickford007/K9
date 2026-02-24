@@ -23,7 +23,7 @@ default: &default
 development:
   <<: *default
   database: k9_development
-  user: danbickford
+  user: postgres
 
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.

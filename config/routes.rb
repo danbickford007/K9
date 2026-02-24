@@ -2,7 +2,7 @@ Rails.application.routes.draw do
   mount ActionCable.server => "/cable"
 
   get "dashboard/home"
-  get "dashboard/sniff"
+  get "sniff", controller: "dashboard", action: "sniff"
 
   root to: "dashboard#home"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

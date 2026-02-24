@@ -6,9 +6,13 @@ if [ -z "${LD_PRELOAD+x}" ]; then
     export LD_PRELOAD
 fi
 
-# If running the rails server then create or migrate existing database
-if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
+# If running bin/dev or bin/rails server: ensure node_modules, assets, and DB are ready
+if [ "${1}" == "bin/dev" ] || { [ "${1}" == "bin/rails" ] && [ "${2}" == "server" ]; }; then
+  if [ -f package.json ]; then
+    yarn install 2>/dev/null || true
+    yarn build 2>/dev/null || true
+    yarn build:css 2>/dev/null || true
+  fi
   ./bin/rails db:prepare
 fi
-
 exec "${@}"

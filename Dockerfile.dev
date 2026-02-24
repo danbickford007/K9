@@ -1,0 +1,47 @@
+# Development image: runs as root, starts with bin/dev.
+# Use with docker-compose for local development.
+ARG RUBY_VERSION=3.4.6
+FROM docker.io/library/ruby:${RUBY_VERSION}-slim
+
+WORKDIR /rails
+
+# Install system deps: build tools, postgres client, node, foreman, tcpdump (for network sniff)
+RUN apt-get update -qq && apt-get install --no-install-recommends -y \
+    build-essential \
+    curl \
+    git \
+    libpq-dev \
+    libvips \
+    libyaml-dev \
+    postgresql-client \
+    tcpdump \
+    && rm -rf /var/lib/apt/lists /var/cache/apt/archives
+
+# Node and Yarn for assets
+ARG NODE_VERSION=23.11.0
+ARG YARN_VERSION=1.22.22
+ENV PATH=/usr/local/node/bin:/usr/bin:/bin:$PATH
+RUN curl -sL https://github.com/nodenv/node-build/archive/master.tar.gz | tar xz -C /tmp/ && \
+    /tmp/node-build-master/bin/node-build "${NODE_VERSION}" /usr/local/node && \
+    npm install -g yarn@${YARN_VERSION} && \
+    rm -rf /tmp/node-build-master
+
+# Gems: install with development/test groups
+ENV BUNDLE_PATH=/usr/local/bundle
+COPY Gemfile Gemfile.lock ./
+RUN bundle install && \
+    rm -rf ~/.bundle "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git
+
+# JS deps
+COPY package.json yarn.lock ./
+RUN yarn install
+
+# App code (will be overridden by volume mount; keeps image runnable standalone)
+COPY . .
+
+# Keep running as root so tcpdump and bin/dev work; entrypoint runs db:prepare then exec
+RUN chmod +x bin/dev bin/docker-entrypoint 2>/dev/null || true
+
+ENTRYPOINT ["/rails/bin/docker-entrypoint"]
+EXPOSE 3000
+CMD ["bin/dev"]
