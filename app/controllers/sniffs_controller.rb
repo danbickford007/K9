@@ -1,4 +1,5 @@
 class SniffsController < ApplicationController
+  layout "dashboard"
   before_action :set_sniff, only: %i[ show edit update destroy ]
 
   # GET /sniffs or /sniffs.json

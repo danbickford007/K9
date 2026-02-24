@@ -6,6 +6,7 @@
     %span#sniff-status{ style: "display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 6px; font-size: 13px; border: 1px solid var(--cyber-border); background: var(--cyber-surface); color: var(--cyber-amber); white-space: nowrap;" }
       %span#sniff-dot.cyber-status-dot.pulse{ style: "background: var(--cyber-amber);" }
       Connecting…
+    %button#sniff-record.cyber-btn{ type: "button", data: { action: "click->sniff#toggleRecord" } } Record
     %button#sniff-clear.cyber-btn{ type: "button" } Clear
 
   .cyber-card{ style: "padding: 0; overflow: hidden;" }

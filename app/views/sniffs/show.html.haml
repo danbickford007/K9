@@ -1,10 +1,26 @@
-%p{style: "color: green"}= notice
+- content_for :title, "Recording"
 
-= render @sniff
+.sniff-show
+  .sniff-header{ style: "display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 24px;" }
+    .sniff-title
+      %h1{ style: "font-size: 1.5rem; font-weight: 600; margin: 0 0 8px 0; color: #e6edf3;" } Recording
+      %p{ style: "font-size: 14px; color: var(--cyber-muted); margin: 0;" }
+        = @sniff.created_at&.strftime("%b %d, %Y %H:%M:%S") || @sniff.id
+    .sniff-actions{ style: "display: flex; align-items: center; gap: 8px; flex-wrap: wrap;" }
+      = link_to "Kibbles", sniff_kibbles_path(@sniff), class: "cyber-btn", style: "text-decoration: none;"
+      = link_to "Edit", edit_sniff_path(@sniff), class: "cyber-btn", style: "text-decoration: none;"
+      = link_to "Back to recordings", sniffs_path, class: "cyber-nav-link", style: "padding: 6px 14px;"
+      = button_to "Destroy", @sniff, method: :delete, form: { data: { turbo_confirm: "Delete this recording and its kibbles?" } }, class: "cyber-btn", style: "border-color: var(--cyber-red); color: var(--cyber-red); background: transparent;"
 
-%div
-  = link_to "Edit this sniff", edit_sniff_path(@sniff)
-  |
-  = link_to "Back to sniffs", sniffs_path
+  - if notice.present?
+    %p.sniff-notice{ style: "font-size: 13px; color: var(--cyber-green); margin: 0 0 16px 0;" }= notice
 
-  = button_to "Destroy this sniff", @sniff, method: :delete
+  .cyber-card{ style: "margin-bottom: 24px;" }
+    %h3{ style: "font-size: 12px; font-weight: 600; color: var(--cyber-muted); margin: 0 0 12px 0; text-transform: uppercase; letter-spacing: 0.02em;" } Details
+    %dl{ style: "display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 14px; margin: 0;" }
+      %dt{ style: "color: var(--cyber-muted);" } Count
+      %dd{ style: "margin: 0; color: #e6edf3;" }= @sniff.count || 0
+      %dt{ style: "color: var(--cyber-muted);" } Created
+      %dd{ style: "margin: 0; color: #e6edf3;" }= @sniff.created_at&.strftime("%b %d, %Y %H:%M:%S") || "—"
+      %dt{ style: "color: var(--cyber-muted);" } ID
+      %dd{ style: "margin: 0; color: var(--cyber-muted); font-family: monospace; font-size: 12px;" }= @sniff.id

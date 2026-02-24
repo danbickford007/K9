@@ -1,29 +1,17 @@
-%div{id: dom_id(kibble)}
-  %p
-    %strong Time:
-    = kibble.time
-
-  %p
-    %strong Proto:
-    = kibble.proto
-
-  %p
-    %strong Local:
-    = kibble.local
-
-  %p
-    %strong Remote:
-    = kibble.remote
-
-  %p
-    %strong State:
-    = kibble.state
-
-  %p
-    %strong Line:
-    = kibble.line
-
-  %p
-    %strong Sniff:
-    = kibble.sniff_id
-
+.cyber-card.kibble-card{ id: dom_id(kibble), style: "padding: 14px 16px; margin: 0;" }
+  .kibble-row{ style: "display: flex; gap: 24px; align-items: center; flex-wrap: wrap; font-size: 13px; font-family: monospace;" }
+    %span.kibble-time{ style: "width: 88px; flex-shrink: 0; color: var(--cyber-green);" }
+      = kibble.time&.strftime("%H:%M:%S") || "—"
+    %span.kibble-proto{ style: "width: 48px; flex-shrink: 0; color: var(--cyber-muted);" }
+      = kibble.proto.presence || "—"
+    %span.kibble-local{ style: "flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: #e6edf3;", title: kibble.local }
+      = kibble.local.presence || "—"
+    %span.kibble-remote{ style: "flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: #e6edf3;", title: kibble.remote }
+      = kibble.remote.presence || "—"
+    %span.kibble-state{ style: "width: 80px; flex-shrink: 0; color: var(--cyber-muted);" }
+      = kibble.state.presence || "—"
+  - if kibble.line.present?
+    .kibble-line{ style: "margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--cyber-border); font-size: 11px; color: var(--cyber-muted); font-family: monospace; word-break: break-all;" }
+      = kibble.line
+  .kibble-actions{ style: "margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--cyber-border);" }
+    = link_to "View", [@sniff, kibble], class: "cyber-btn", style: "text-decoration: none; padding: 4px 10px; font-size: 12px;"

@@ -1,13 +1,18 @@
-%p{style: "color: green"}= notice
-
 - content_for :title, "Kibbles"
 
-%h1 Kibbles
+.kibbles-index
+  %h1{ style: "font-size: 1.5rem; font-weight: 600; margin: 0 0 8px 0; color: #e6edf3;" } Kibbles
+  %p{ style: "font-size: 14px; color: var(--cyber-muted); margin: 0 0 24px 0;" }
+    Packets and connections recorded for this session.
+    = link_to "Back to recording", @sniff, style: "color: var(--cyber-cyan); margin-left: 4px;"
 
-%div{id: "kibbles"}
-  - @kibbles.each do |kibble|
-    = render kibble
-    %p
-      = link_to "Show this kibble", kibble
+  - if notice.present?
+    %p{ style: "font-size: 13px; color: var(--cyber-green); margin: 0 0 16px 0;" }= notice
 
-= link_to "New kibble", new_kibble_path
+  - if @kibbles.any?
+    #kibbles.kibble-list{ style: "display: flex; flex-direction: column; gap: 12px;" }
+      - @kibbles.each do |kibble|
+        = render kibble
+  - else
+    .cyber-card{ style: "padding: 24px; text-align: center; color: var(--cyber-muted); font-size: 14px;" }
+      No kibbles in this recording.

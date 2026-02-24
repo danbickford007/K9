@@ -4,6 +4,7 @@ export default class extends Controller {
   static values = { url: { type: String, default: "" } }
 
   connect() {
+    this.activeSniffId = null
     this.listTarget = this.element.querySelector("#sniff-activity-list")
     if (!window.ActionCable?.createConsumer) return this.setStatus("ActionCable not loaded", "red")
     const url = this.urlValue || (document.querySelector('meta[name="action-cable-url"]')?.content || "/cable")
@@ -13,6 +14,77 @@ export default class extends Controller {
     })
     this.setStatus("Connecting…", "amber")
     this.element.querySelector("#sniff-clear")?.addEventListener("click", () => this.clear())
+    this.updateRecordButton()
+  }
+
+  get csrfToken() {
+    return document.querySelector('meta[name="csrf-token"]')?.content || ""
+  }
+
+  async toggleRecord() {
+    if (this.activeSniffId) {
+      this.activeSniffId = null
+      this.updateRecordButton()
+      return
+    }
+    try {
+      const res = await fetch("/sniffs.json", {
+        method: "POST",
+        headers: {
+          "X-CSRF-Token": this.csrfToken,
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({ sniff: { count: 0 } })
+      })
+      if (!res.ok) throw new Error(await res.text())
+      const sniff = await res.json()
+      this.activeSniffId = sniff.id
+      this.updateRecordButton()
+    } catch (e) {
+      console.error("Failed to create sniff", e)
+      this.setStatus("Record failed", "red")
+    }
+  }
+
+  updateRecordButton() {
+    const btn = this.element.querySelector("#sniff-record")
+    if (!btn) return
+    if (this.activeSniffId) {
+      btn.textContent = "Stop"
+      btn.setAttribute("aria-pressed", "true")
+    } else {
+      btn.textContent = "Record"
+      btn.setAttribute("aria-pressed", "false")
+    }
+  }
+
+  async saveKibble(data) {
+    if (!this.activeSniffId) return
+    const payload = {
+      kibble: {
+        sniff_id: this.activeSniffId,
+        time: data.time,
+        proto: data.proto,
+        local: data.local,
+        remote: data.remote,
+        state: data.state,
+        line: data.line
+      }
+    }
+    try {
+      await fetch(`/sniffs/${this.activeSniffId}/kibbles.json`, {
+        method: "POST",
+        headers: {
+          "X-CSRF-Token": this.csrfToken,
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      })
+    } catch (e) {
+      console.error("Failed to save kibble", e)
+    }
   }
 
   disconnect() {
@@ -22,6 +94,7 @@ export default class extends Controller {
 
   appendActivity(data) {
     this.setStatus("Live", "green")
+    this.saveKibble(data)
     const row = document.createElement("div")
     row.className = "sniff-row px-4 py-2 flex gap-8 items-center border-b border-cyber hover:opacity-90"
     row.style.borderBottomColor = "var(--cyber-border)"

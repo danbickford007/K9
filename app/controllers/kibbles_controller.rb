@@ -1,4 +1,6 @@
 class KibblesController < ApplicationController
+  layout "dashboard"
+  before_action :set_sniff
   before_action :set_kibble, only: %i[ show edit update destroy ]
 
   # GET /kibbles or /kibbles.json
@@ -25,8 +27,8 @@ class KibblesController < ApplicationController
 
     respond_to do |format|
       if @kibble.save
-        format.html { redirect_to @kibble, notice: "Kibble was successfully created." }
-        format.json { render :show, status: :created, location: @kibble }
+        format.html { redirect_to [@sniff, @kibble], notice: "Kibble was successfully created." }
+        format.json { render :show, status: :created, location: [@sniff, @kibble] }
       else
         format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @kibble.errors, status: :unprocessable_entity }
@@ -38,8 +40,8 @@ class KibblesController < ApplicationController
   def update
     respond_to do |format|
       if @kibble.update(kibble_params)
-        format.html { redirect_to @kibble, notice: "Kibble was successfully updated.", status: :see_other }
-        format.json { render :show, status: :ok, location: @kibble }
+        format.html { redirect_to [@sniff, @kibble], notice: "Kibble was successfully updated.", status: :see_other }
+        format.json { render :show, status: :ok, location: [@sniff, @kibble] }
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @kibble.errors, status: :unprocessable_entity }
@@ -52,12 +54,16 @@ class KibblesController < ApplicationController
     @kibble.destroy!
 
     respond_to do |format|
-      format.html { redirect_to kibbles_path, notice: "Kibble was successfully destroyed.", status: :see_other }
+      format.html { redirect_to sniff_kibbles_path(@sniff), notice: "Kibble was successfully destroyed.", status: :see_other }
       format.json { head :no_content }
     end
   end
 
   private
+    def set_sniff
+      @sniff = Sniff.find params[:sniff_id]
+    end
+
     # Use callbacks to share common setup or constraints between actions.
     def set_kibble
       @kibble = Kibble.find(params.expect(:id))

@@ -23,7 +23,9 @@
           K9
         %nav{ style: "display: flex; gap: 4px;" }
           = link_to "Home", root_path, class: "cyber-nav-link #{request.path == '/' || request.path == '/dashboard/home' ? 'active' : ''}"
-          = link_to "Sniff", sniff_path, class: "cyber-nav-link #{request.path == '/sniff' ? 'active' : ''}"
+          = link_to "Start Sniffing", dashboard_sniff_path, class: "cyber-nav-link #{request.path == '/sniff' ? 'active' : ''}"
+          = link_to "Sniffs", sniffs_path, class: "cyber-nav-link #{request.path == '/sniff' ? 'active' : ''}"
+          = link_to "Recordings", sniffs_path, class: "cyber-nav-link #{request.path.start_with?('/sniffs') ? 'active' : ''}"
         .status{ style: "display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--cyber-muted); white-space: nowrap;" }
           %span.cyber-status-dot.pulse
           %span Online

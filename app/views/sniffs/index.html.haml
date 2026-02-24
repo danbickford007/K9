@@ -1,13 +1,26 @@
-%p{style: "color: green"}= notice
+- content_for :title, "Recordings"
 
-- content_for :title, "Sniffs"
+.sniffs-index
+  %h1{ style: "font-size: 1.5rem; font-weight: 600; margin: 0 0 8px 0; color: #e6edf3;" } Recordings
+  %p{ style: "font-size: 14px; color: var(--cyber-muted); margin: 0 0 24px 0;" } Saved sniff sessions from the live dashboard.
 
-%h1 Sniffs
+  - if notice.present?
+    %p.sniff-notice{ style: "font-size: 13px; color: var(--cyber-green); margin: 0 0 16px 0;" }= notice
 
-%div{id: "sniffs"}
-  - @sniffs.each do |sniff|
-    = render sniff
-    %p
-      = link_to "Show this sniff", sniff
+  .sniff-actions{ style: "margin-bottom: 20px;" }
+    = link_to "New recording", new_sniff_path, class: "cyber-btn", style: "text-decoration: none; display: inline-block;"
 
-= link_to "New sniff", new_sniff_path
+  - if @sniffs.any?
+    .cyber-card{ style: "padding: 0; overflow: hidden;" }
+      .sniff-list-header{ style: "display: flex; gap: 24px; padding: 12px 16px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; background: var(--cyber-surface); border-bottom: 1px solid var(--cyber-border); color: var(--cyber-green);" }
+        %span{ style: "width: 280px; flex-shrink: 0;" } Created
+        %span{ style: "width: 80px; flex-shrink: 0;" } Count
+        %span{ style: "flex: 1; min-width: 0;" }
+      #sniff-list.sniff-list{ style: "max-height: 60vh; overflow-y: auto;" }
+        - @sniffs.each do |sniff|
+          = render sniff
+  - else
+    .cyber-card{ style: "padding: 24px; text-align: center; color: var(--cyber-muted); font-size: 14px;" }
+      No recordings yet. Start a session from
+      = link_to "Sniff", dashboard_sniff_path, style: "color: var(--cyber-cyan);"
+      and click Record.
