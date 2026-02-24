@@ -15,11 +15,11 @@
       %h2{ style: "font-size: 1rem; font-weight: 600; margin: 0 0 6px 0; color: #e6edf3;" } Threat Intel
       %p{ style: "font-size: 13px; color: var(--cyber-muted); margin: 0; line-height: 1.4;" } Correlate flows with IOCs and blocklists.
 
-    .dashboard-card
+    = link_to sniffs_path, class: "dashboard-card dashboard-card-primary", style: "text-decoration: none; color: inherit; display: block;" do
       .flex-row{ style: "display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;" }
-        %span{ style: "font-size: 12px; color: var(--cyber-muted);" } Soon
+        %span{ style: "font-size: 14px; color: var(--cyber-green); font-weight: 500;" } Kibbles
       %h2{ style: "font-size: 1rem; font-weight: 600; margin: 0 0 6px 0; color: #e6edf3;" } Reports
-      %p{ style: "font-size: 13px; color: var(--cyber-muted); margin: 0; line-height: 1.4;" } Export and audit trails.
+      %p{ style: "font-size: 13px; color: var(--cyber-muted); margin: 0; line-height: 1.4;" } View recorded sessions and packet data (kibbles) from the sniffer.
 
   .cyber-card{ style: "margin-top: 24px;" }
     %h3{ style: "font-size: 12px; font-weight: 600; color: var(--cyber-muted); margin: 0 0 12px 0; text-transform: uppercase; letter-spacing: 0.02em;" } Quick start
@@ -32,4 +32,10 @@
         Use
         %code{ style: "background: var(--cyber-surface); padding: 2px 6px; border-radius: 4px; font-size: 12px;" } sudo
         for full packet capture (tcpdump).
-      %li Data is streamed live; nothing is stored.
+      %li
+        Click
+        %strong{ style: "color: var(--cyber-cyan);" } Record
+        on Sniff to save packets as kibbles; view them under
+        %strong{ style: "color: var(--cyber-cyan);" } Recordings
+        or
+        %strong{ style: "color: var(--cyber-cyan);" } Reports.
