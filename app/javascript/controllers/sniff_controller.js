@@ -74,6 +74,7 @@ export default class extends Controller {
       kibble: {
         sniff_id: this.activeSniffId,
         time: data.time,
+        key: data.key,
         proto: data.proto,
         local: data.local,
         remote: data.remote,

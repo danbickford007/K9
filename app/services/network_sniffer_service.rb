@@ -167,6 +167,7 @@ class NetworkSnifferService
     def broadcast(entry)
       ActionCable.server.broadcast(STREAM, {
         time: Time.current.iso8601(3),
+        key: entry[:key],
         proto: entry[:proto],
         local: entry[:local],
         remote: entry[:remote],

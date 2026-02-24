@@ -10,6 +10,9 @@
       = kibble.remote.presence || "—"
     %span.kibble-state{ style: "width: 80px; flex-shrink: 0; color: var(--cyber-muted);" }
       = kibble.state.presence || "—"
+  - if kibble.key.present?
+    .kibble-key{ style: "margin-top: 6px; font-size: 11px; color: var(--cyber-muted); font-family: monospace;" }
+      = kibble.key
   - if kibble.line.present?
     .kibble-line{ style: "margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--cyber-border); font-size: 11px; color: var(--cyber-muted); font-family: monospace; word-break: break-all;" }
       = kibble.line

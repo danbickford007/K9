@@ -69,6 +69,6 @@ class KibblesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def kibble_params
-      params.expect(kibble: [ :time, :proto, :local, :remote, :state, :line, :sniff_id ])
+      params.expect(kibble: [ :time, :key, :proto, :local, :remote, :state, :line, :sniff_id ])
     end
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_02_24_035352) do
+ActiveRecord::Schema[8.0].define(version: 2026_02_24_043753) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -24,6 +24,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_02_24_035352) do
     t.uuid "sniff_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.text "key"
   end
 
   create_table "sniffs", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
