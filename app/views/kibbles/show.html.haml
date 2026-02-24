@@ -3,8 +3,8 @@
 = render @kibble
 
 %div
-  = link_to "Edit this kibble", edit_kibble_path(@kibble)
+  = link_to "Edit this kibble", edit_sniff_kibble_path(@sniff, @kibble)
   |
-  = link_to "Back to kibbles", kibbles_path
+  = link_to "Back to kibbles", sniff_kibbles_path(@sniff)
 
-  = button_to "Destroy this kibble", @kibble, method: :delete
+  = button_to "Destroy this kibble", [@sniff, @kibble], method: :delete
