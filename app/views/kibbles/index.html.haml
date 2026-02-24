@@ -1,0 +1,13 @@
+%p{style: "color: green"}= notice
+
+- content_for :title, "Kibbles"
+
+%h1 Kibbles
+
+%div{id: "kibbles"}
+  - @kibbles.each do |kibble|
+    = render kibble
+    %p
+      = link_to "Show this kibble", kibble
+
+= link_to "New kibble", new_kibble_path

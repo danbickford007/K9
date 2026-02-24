@@ -1,0 +1,10 @@
+- content_for :title, "New kibble"
+
+%h1 New kibble
+
+= render "form", kibble: @kibble
+
+%br
+
+%div
+  = link_to "Back to kibbles", kibbles_path

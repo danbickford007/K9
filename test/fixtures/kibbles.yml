@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  time: 2026-02-23 22:53:52
+  proto: MyText
+  local: MyText
+  remote: MyText
+  state: MyText
+  line: MyText
+  sniff_id: 
+
+two:
+  time: 2026-02-23 22:53:52
+  proto: MyText
+  local: MyText
+  remote: MyText
+  state: MyText
+  line: MyText
+  sniff_id: 

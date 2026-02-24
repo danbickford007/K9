@@ -1,0 +1,12 @@
+- content_for :title, "Editing sniff"
+
+%h1 Editing sniff
+
+= render "form", sniff: @sniff
+
+%br
+
+%div
+  = link_to "Show this sniff", @sniff
+  |
+  = link_to "Back to sniffs", sniffs_path

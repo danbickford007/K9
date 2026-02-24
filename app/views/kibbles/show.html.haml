@@ -1,0 +1,10 @@
+%p{style: "color: green"}= notice
+
+= render @kibble
+
+%div
+  = link_to "Edit this kibble", edit_kibble_path(@kibble)
+  |
+  = link_to "Back to kibbles", kibbles_path
+
+  = button_to "Destroy this kibble", @kibble, method: :delete

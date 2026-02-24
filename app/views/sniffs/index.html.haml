@@ -1,0 +1,13 @@
+%p{style: "color: green"}= notice
+
+- content_for :title, "Sniffs"
+
+%h1 Sniffs
+
+%div{id: "sniffs"}
+  - @sniffs.each do |sniff|
+    = render sniff
+    %p
+      = link_to "Show this sniff", sniff
+
+= link_to "New sniff", new_sniff_path

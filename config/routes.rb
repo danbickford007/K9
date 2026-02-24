@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  resources :sniffs do
+    resources :kibbles
+  end
   mount ActionCable.server => "/cable"
 
   get "dashboard/home"

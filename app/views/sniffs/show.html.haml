@@ -1,0 +1,10 @@
+%p{style: "color: green"}= notice
+
+= render @sniff
+
+%div
+  = link_to "Edit this sniff", edit_sniff_path(@sniff)
+  |
+  = link_to "Back to sniffs", sniffs_path
+
+  = button_to "Destroy this sniff", @sniff, method: :delete

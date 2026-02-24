@@ -1,0 +1,2 @@
+module KibblesHelper
+end
