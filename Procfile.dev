@@ -1,3 +1,4 @@
 web: env RUBY_DEBUG_OPEN=true bin/rails server
+sidekiq: bundle exec sidekiq
 js: env PATH=/usr/local/node/bin:/usr/bin:/bin yarn build:watch
 css: /bin/sh -c 'export PATH=/usr/local/node/bin:/usr/bin:/bin; while true; do yarn build:css --watch || true; /bin/sleep 2; done'

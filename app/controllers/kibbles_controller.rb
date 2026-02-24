@@ -22,17 +22,15 @@ class KibblesController < ApplicationController
   end
 
   # POST /kibbles or /kibbles.json
+  # Enqueues KibbleJob to save the kibble on a background thread.
   def create
-    @kibble = Kibble.new(kibble_params)
+    attrs = kibble_params.to_h.symbolize_keys
+    attrs[:sniff_id] ||= @sniff.id
+    KibbleJob.perform_later(attrs)
 
     respond_to do |format|
-      if @kibble.save
-        format.html { redirect_to [@sniff, @kibble], notice: "Kibble was successfully created." }
-        format.json { render :show, status: :created, location: [@sniff, @kibble] }
-      else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @kibble.errors, status: :unprocessable_entity }
-      end
+      format.html { redirect_to sniff_kibbles_path(@sniff), notice: "Kibble will be saved shortly." }
+      format.json { head :accepted, status: 202 }
     end
   end
 

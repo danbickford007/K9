@@ -1,4 +1,19 @@
+require "sidekiq/web"
+require "rack/auth/basic"
+
 Rails.application.routes.draw do
+  # Sidekiq Web UI: in production set SIDEKIQ_WEB_USER and SIDEKIQ_WEB_PASSWORD
+  if Rails.env.production?
+    Sidekiq::Web.use(Rack::Auth::Basic) do |user, password|
+      u = ENV["SIDEKIQ_WEB_USER"].to_s
+      p = ENV["SIDEKIQ_WEB_PASSWORD"].to_s
+      u.present? && p.present? &&
+        ActiveSupport::SecurityUtils.secure_compare(u, user) &&
+        ActiveSupport::SecurityUtils.secure_compare(p, password)
+    end
+  end
+  mount Sidekiq::Web => "/sidekiq"
+
   resources :sniffs do
     resources :kibbles
   end

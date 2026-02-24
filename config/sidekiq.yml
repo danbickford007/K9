@@ -1,0 +1,8 @@
+# Sidekiq configuration.
+# See https://github.com/sidekiq/sidekiq/wiki/Advanced-Options
+:concurrency: 5
+:queues:
+  - [default, 1]
+  - [mailers, 2]
+
+:timeout: 25
