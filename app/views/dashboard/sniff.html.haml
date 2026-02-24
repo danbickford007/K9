@@ -1,6 +1,7 @@
 .sniff-dashboard.max-w-6xl.mx-auto.px-4.py-8{ data: { controller: "sniff" } }
   %h1.text-2xl.font-bold.text-slate-800.mb-2 Network Sniffer
-  %p.text-slate-600.mb-4 Live network activity streamed via ActionCable. New connections appear below.
+  %p.text-slate-600.mb-1 Live network activity streamed via ActionCable. New packets or connections appear below.
+  %p.text-slate-500.text-sm.mb-4 Network-wide capture uses tcpdump (run with sudo for full visibility). Otherwise only this host's connections are shown.
 
   .sniff-controls.mb-4.flex.gap-2.items-center
     %span#sniff-status.inline-flex.items-center.gap-2.px-3.py-1.5.rounded-full.text-sm.font-medium.bg-amber-100.text-amber-800
