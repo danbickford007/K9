@@ -32,7 +32,7 @@ gem "solid_cable"
 
 # Background job processing with Redis
 gem "redis", ">= 4.0"
-gem "sidekiq", "~> 7.0"
+gem "sidekiq", "~> 8.1"
 
 # Keep parent count in sync with associated records
 gem "counter_culture", "~> 2.0"
